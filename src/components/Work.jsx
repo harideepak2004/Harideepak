@@ -2,16 +2,6 @@ import { useState } from 'react'
 import { caseStudies } from '../data.js'
 import { Heading } from './Layout.jsx'
 
-const icons = {
-  user: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5" /></>,
-  mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>,
-  lock: <><rect x="4.5" y="10.5" width="15" height="10" rx="2" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></>,
-  shield: <><path d="M12 3l8 4v5c0 4.4-3.4 8.2-8 9-4.6-.8-8-4.6-8-9V7z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>,
-  calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>,
-  card: <><rect x="2.5" y="5.5" width="19" height="13" rx="2" /><path d="M2.5 10h19M6 15h4" /></>,
-  spark: <><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z" /></>,
-}
-
 /* ── Diagram building blocks ── */
 function Node({ x, y, w, h, title, sub, variant = '' }) {
   const cx = x + w / 2
@@ -97,16 +87,33 @@ function MarketingDiagram() {
   )
 }
 
-const diagrams = { superAgent: SuperAgentDiagram, aura: AuraDiagram, marketing: MarketingDiagram }
+function PropertyDiagram() {
+  const m = 'a4'
+  return (
+    <svg viewBox="0 0 440 340" role="img" aria-label="Architecture: inspectors use a React web app, and vendors and owners use private links; all talk to a FastAPI API that runs AI inspection analysis on Claude, purchase approvals, vendor messages by email and WhatsApp, and delivery tracking, on PostgreSQL">
+      <Marker id={m} />
+      <Node x={70} y={16} w={140} h={44} title="Team Web App" sub="React · works offline" />
+      <Node x={230} y={16} w={140} h={44} title="Vendor · Owner" sub="private links" variant="ext" />
+      <Arrow id={m} d="M140 60V94" /><Arrow id={m} d="M300 60V94" />
+      <Node x={50} y={98} w={340} h={50} title="FastAPI · Readiness API" sub="inspections · findings · purchasing · reminders" variant="hi" />
+      <Line d="M220 148V166M64 166H376" />
+      {[64, 168, 272, 376].map((x) => <Arrow key={x} id={m} d={`M${x} 166V184`} />)}
+      <Node x={16} y={188} w={96} h={52} title="AI Analysis" sub="Claude vision" variant="ext" />
+      <Node x={120} y={188} w={96} h={52} title="Approvals" sub="team sign-off" />
+      <Node x={224} y={188} w={96} h={52} title="Vendors" sub="email · WhatsApp" variant="ext" />
+      <Node x={328} y={188} w={96} h={52} title="Tracking" sub="to installed" />
+      <Line d="M64 240V258H376V240M168 240V258M272 240V258" />
+      <Arrow id={m} d="M220 258V280" />
+      <Node x={120} y={284} w={200} h={44} title="PostgreSQL" sub="Render · Alembic" variant="db" />
+    </svg>
+  )
+}
+
+const diagrams = { superAgent: SuperAgentDiagram, property: PropertyDiagram, aura: AuraDiagram, marketing: MarketingDiagram }
 
 function Roster({ tiers }) {
-  const total = tiers.reduce((n, t) => n + t.agents.length, 0)
   return (
     <div className="roster">
-      <div className="roster-head">
-        <p className="roster-t">Agent roster</p>
-        <p className="roster-s">{total} agents · {tiers.map((t) => `${t.agents.length} ${t.name.toLowerCase()}`).join(' · ')}</p>
-      </div>
       {tiers.map((t) => (
         <div className="tier-block" key={t.tier}>
           <p className="tier"><span>{t.tier}</span>{t.name}</p>
@@ -124,61 +131,61 @@ function Roster({ tiers }) {
   )
 }
 
-function CaseStudy({ c, index }) {
+const Check = () => (
+  <svg className="pc-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+)
+
+function CaseStudy({ c, featured }) {
   const Diagram = diagrams[c.diagram]
   const [view, setView] = useState(c.screenshot ? 'shot' : 'arch')
+  const [open, setOpen] = useState(false)
+  const agentCount = c.roster?.reduce((n, t) => n + t.agents.length, 0)
   return (
-    <article className={`case reveal${index % 2 ? ' flip' : ''}`}>
-      <div className="cinfo">
-        <div className="c-eyebrow">
-          <span className="c-num">{String(index + 1).padStart(2, '0')}</span>
-          <span className="c-kind">{c.kind}</span>
-          <span className="c-org">{c.org}</span>
-        </div>
-        <h3 className="ptitle">{c.title}</h3>
-        <p className="pdesc">{c.desc}</p>
-        <div className="hl">
-          {c.highlights.map((h) => (
-            <div className="hl-item" key={h.title}>
-              <span className="hl-ico"><svg viewBox="0 0 24 24">{icons[h.icon]}</svg></span>
-              <div><p className="hl-t">{h.title}</p><p className="hl-d">{h.text}</p></div>
-            </div>
-          ))}
-        </div>
-        <div className="tags">{c.tags.map((t) => <span className="tag" key={t}>{t}</span>)}</div>
-        {c.demo && (
-          <div className="c-actions">
-            <a href={c.demo} target="_blank" rel="noopener" className="c-btn">Live demo <span className="pl-arr" /></a>
-            {c.demoNote && <p className="c-note">{c.demoNote}</p>}
+    <article className={`pc reveal${featured ? ' pc-featured' : ''}`}>
+      <div className={`pc-media${view === 'arch' ? ' is-arch' : ''}`}>
+        {c.screenshot && (
+          <div className="pc-switch" role="tablist" aria-label="Preview">
+            <button role="tab" aria-selected={view === 'shot'} className={view === 'shot' ? 'on' : ''} onClick={() => setView('shot')}>Preview</button>
+            <button role="tab" aria-selected={view === 'arch'} className={view === 'arch' ? 'on' : ''} onClick={() => setView('arch')}>Architecture</button>
           </div>
         )}
+        {view === 'shot'
+          ? <img src={c.screenshot} alt={`${c.title} screenshot`} loading="lazy" />
+          : Diagram && <Diagram />}
       </div>
-      <div className="cvis">
-        <div className="cvis-bar">
-          <span /><span /><span />
-          {c.screenshot ? (
-            <div className="cvis-tabs" role="tablist">
-              <button role="tab" aria-selected={view === 'shot'} className={`cvis-tab${view === 'shot' ? ' on' : ''}`} onClick={() => setView('shot')}>Screenshot</button>
-              <button role="tab" aria-selected={view === 'arch'} className={`cvis-tab${view === 'arch' ? ' on' : ''}`} onClick={() => setView('arch')}>Architecture</button>
-            </div>
-          ) : <p>{c.diagramLabel}</p>}
-        </div>
-        <div className={`cvis-body${view === 'shot' ? ' shot' : ''}`}>
-          {view === 'shot'
-            ? <a href={c.screenshot} target="_blank" rel="noopener" title="Open full size"><img className="cvis-shot" src={c.screenshot} alt={`${c.title} screenshot`} loading="lazy" /></a>
-            : Diagram && <Diagram />}
+      <div className="pc-body">
+        <p className="pc-kind">{c.kind}<span>{c.org}</span></p>
+        <h3 className="pc-title">{c.title}</h3>
+        <p className="pc-sum">{c.summary}</p>
+        <ul className="pc-points">
+          {c.points.map((p) => (
+            <li key={p.title}><Check /><span><strong>{p.title}.</strong> {p.text}</span></li>
+          ))}
+        </ul>
+        <div className="pc-tags">{c.tags.map((t) => <span key={t}>{t}</span>)}</div>
+        <div className="pc-actions">
+          {c.demo && <a href={c.demo} target="_blank" rel="noopener" className="pc-btn">Live demo <span aria-hidden="true">↗</span></a>}
+          {c.roster && (
+            <button className="pc-more" aria-expanded={open} onClick={() => setOpen(!open)}>
+              {open ? 'Hide agents' : `See all ${agentCount} agents`}
+            </button>
+          )}
         </div>
       </div>
-      {c.roster && <Roster tiers={c.roster} />}
+      {c.roster && open && <Roster tiers={c.roster} />}
     </article>
   )
 }
 
 export default function Work() {
+  const [first, ...rest] = caseStudies
   return (
     <section id="work">
-      <Heading label="Featured Work">Selected <em>case studies</em></Heading>
-      {caseStudies.map((c, i) => <CaseStudy c={c} index={i} key={c.title} />)}
+      <Heading label="Featured Work">Selected <em>projects</em></Heading>
+      <CaseStudy c={first} featured />
+      <div className="pc-grid">
+        {rest.map((c) => <CaseStudy c={c} key={c.title} />)}
+      </div>
     </section>
   )
 }

@@ -12,7 +12,7 @@ export const profile = {
   location: 'Based in India',
   photo: '/img/profile.jpg',
   tagline: 'I build products end to end, from the API to the AI agent.',
-  status: 'Currently building multi-agent AI systems',
+  status: 'Building AI agents that do real work',
   email: 'harideepak.s10@gmail.com',
   linkedin: 'https://www.linkedin.com/in/harideepak10',
   github: 'https://github.com/harideepak2004',
@@ -29,15 +29,15 @@ export const nav = [
 
 export const about = [
   "I'm a full-stack developer at Krypsos. I work across the whole product: REST APIs in Django and DRF, FastAPI microservices, React dashboards, Flutter apps, and the AI layer that ties them together.",
-  'Most of my recent work is on LLM-powered systems: agents that call tools, read email and documents, and take real actions. What I care about most is making them reliable in production, not just in a demo.',
+  'Most of my recent work is AI agents that do real business work: a multi-agent platform, an agent that gets rental properties guest-ready, a social media agent and a clinic SaaS with an AI assistant. They call tools, read email, documents and photos, and take real actions. What I care about most is making them reliable in production, with a person approving anything risky.',
   'Before Krypsos I designed, built and deployed my own websites, and that habit of shipping stuck.',
 ]
 
 export const stats = [
-  { n: '9+', label: 'Live projects' },
-  { n: '5', label: 'Full-stack platforms' },
+  { n: '10+', label: 'Live projects' },
+  { n: '4', label: 'AI agent products' },
   { n: '30+', label: 'Technologies' },
-  { n: '2', label: 'LLM providers' },
+  { n: '7', label: 'Full-stack apps' },
 ]
 
 export const experience = [
@@ -49,6 +49,7 @@ export const experience = [
     points: [
       'Building Super Agent, a multi-agent AI platform: a dozen agents on a Django core and FastAPI agent service, with a React web app, an Agent Builder, a Business Hub with CRM, and human-in-the-loop approvals.',
       'Built a Telegram bot for staff chat and daily nudges, and AI replies to customers on Telegram and WhatsApp that wait for approval before sending.',
+      'Built the Property Onboarding Agent (FastAPI, React, Claude): inspectors record rooms with photos, AI finds what is missing or damaged, and the agent gets vendor quotes over email and WhatsApp after approval and tracks every item until it is installed.',
       'Built the backend for Aura, a clinic management system (bookings, patients, inventory, Stripe payments in EUR and an AI assistant), and am turning it into a multi-tenant SaaS with Stripe subscriptions.',
       'Integrated Gmail (OAuth), Google Drive, WhatsApp, Telegram, Slack and Stripe, and made LLM tool-calling reliable with grounding checks, retries, output recovery and timeouts.',
       'Built a Digital Marketing Agent with a React dashboard that creates the company\'s daily posts and website explainer videos with AI voice-over for LinkedIn, Instagram and Facebook, with approval before anything is posted.',
@@ -66,30 +67,27 @@ export const experience = [
   },
 ]
 
-// icon: one of 'user' | 'mail' | 'shield' | 'lock' | 'calendar' | 'card' | 'spark'
-// agent status (optional): e.g. 'In progress' shows a small tag on the agent card
-// diagram: one of 'superAgent' | 'aura' | 'marketing'
-// screenshot: path under /public (optional). When set, the card shows
-//             Screenshot / Architecture tabs.
+// Featured case studies. The first one is shown large; the rest sit in a grid.
+// summary: one or two short sentences shown on the card
+// points:  3 short highlights ({ title, text })
+// diagram: one of 'superAgent' | 'property' | 'aura' | 'marketing'
+// screenshot: path under /public (optional). Without one the card shows the diagram.
+// roster (optional): shown under "See all agents"
 export const caseStudies = [
   {
-    kind: 'AI Platform',
+    kind: 'Multi-agent AI platform',
     org: 'Krypsos',
     title: 'Super Agent Platform',
-    desc: 'Your AI workforce, orchestrated. A dozen specialised agents handle real business work across email, messaging, documents, finance, CRM, reporting, compliance and multi-step workflows. Staff chat with it on the web or Telegram, and risky actions wait for human approval.',
-    highlights: [
-      { icon: 'user', title: 'My role', text: 'Full-stack developer across the Django / DRF backend, the FastAPI agent service and the React web app that covers every module of the platform.' },
-      { icon: 'spark', title: 'Default Assistant & Agent Builder', text: 'A built-in assistant chats with users, explains every agent, recommends the right one and hires it from chat. Admins can create new agents by describing them, previewing and confirming.' },
-      { icon: 'mail', title: 'Real integrations', text: 'Agents work in Gmail (OAuth) and Google Drive and message customers on WhatsApp, Telegram and Slack. Staff get a private Telegram chat with the bot and a daily nudge at a time they choose.' },
-      { icon: 'card', title: 'Business Hub & CRM', text: 'Uploaded business data feeds a live dashboard. The CRM tracks deals and follow-ups and logs every customer touch automatically, from agent messages to Gmail inbox and sent mail.' },
-      { icon: 'lock', title: 'Approvals & team roles', text: 'Admin, Manager and Member roles with approval policies per agent (for example, Finance needs an Admin). One-off emails, messages and AI replies to customers wait for approval; saved workflows run on their own.' },
-      { icon: 'shield', title: 'Grounded, reliable agents', text: 'A grounding check stops an agent from reporting a send or action it never made, plus recovery from malformed tool calls, retries and task timeouts on Anthropic Claude and Groq.' },
+    summary: 'An AI workforce for a business. A dozen agents handle email, messaging, documents, finance and CRM work, and anything risky waits for a person to approve it.',
+    points: [
+      { title: 'Real integrations', text: 'Gmail, Google Drive, WhatsApp, Telegram and Slack.' },
+      { title: 'Agent Builder', text: 'A default assistant recommends and hires agents; admins create new ones by describing them.' },
+      { title: 'Reliable by design', text: 'Grounding checks, approvals by role, retries and timeouts.' },
     ],
-    tags: ['Django', 'DRF', 'FastAPI', 'React', 'Claude', 'Groq', 'OAuth', 'Telegram Bot API'],
+    tags: ['Django', 'FastAPI', 'React', 'Claude', 'Groq', 'OAuth'],
     demo: 'https://super-agent-platform.netlify.app/',
     screenshot: '/img/super-agent.jpg',
     diagram: 'superAgent',
-    diagramLabel: 'architecture · super-agent',
     roster: [
       {
         tier: 'P0',
@@ -127,38 +125,49 @@ export const caseStudies = [
     ],
   },
   {
-    kind: 'Healthcare Platform',
+    kind: 'AI operations agent',
     org: 'Krypsos',
-    title: 'Aura Clinic Management System',
-    desc: 'An operations platform for high-end clinics: appointments, therapists and rooms, patients, inventory, billing, and an AI assistant for staff. Now becoming a multi-tenant SaaS, where many clinics run on one platform with their data kept fully separate.',
-    highlights: [
-      { icon: 'calendar', title: 'Smart booking', text: 'Timezone-aware scheduling that detects overlaps across therapists, rooms, breaks and staff leave.' },
-      { icon: 'card', title: 'Payments & subscriptions', text: 'Stripe PaymentIntents and Checkout Sessions in EUR for clinic billing, plus Stripe subscriptions for the SaaS: a Starter plan, with new clinics starting on a free trial without a card.' },
-      { icon: 'lock', title: 'Multi-tenant SaaS', text: 'Each clinic gets its own isolated space on a shared backend, and the Aura Console lets the platform Super Admin manage every clinic.' },
-      { icon: 'spark', title: 'AI assistant', text: 'An in-app assistant on Groq with retry logic and guardrails that stop it inventing data.' },
+    title: 'Property Onboarding Agent',
+    summary: 'Gets short-term rental homes guest-ready. Inspectors record each room, AI finds what is missing or damaged, and the agent buys it from vendors and tracks it until it is installed.',
+    points: [
+      { title: 'AI inspections', text: 'Claude reads inspector notes and room photos to spot tears, stains and missing items.' },
+      { title: 'Vendors on autopilot', text: 'Quotes over email and WhatsApp, only after the team approves the purchase.' },
+      { title: 'Tracked to the door', text: 'Delivery tracking, reminders, reports and a private link for owners.' },
     ],
-    tags: ['Django 5', 'DRF', 'PostgreSQL', 'JWT', 'Stripe', 'Multi-tenant SaaS', 'React'],
-    demo: 'https://aura-clinical-platform.netlify.app/',
-    screenshot: '/img/aura.jpg',
-    diagram: 'aura',
-    diagramLabel: 'architecture · aura',
+    tags: ['FastAPI', 'PostgreSQL', 'React', 'Claude Vision', 'WhatsApp', 'PWA'],
+    demo: 'https://property-readiness-web.onrender.com/',
+    screenshot: null,
+    diagram: 'property',
   },
   {
-    kind: 'AI Marketing Agent',
+    kind: 'Healthcare SaaS',
+    org: 'Krypsos',
+    title: 'Aura Clinic Management',
+    summary: 'Runs high-end clinics: bookings, patients, inventory, billing and an AI assistant for staff. Now a multi-tenant SaaS where every clinic\'s data stays separate.',
+    points: [
+      { title: 'Smart booking', text: 'Catches overlaps across therapists, rooms, breaks and leave.' },
+      { title: 'Stripe billing', text: 'Payments in EUR plus SaaS subscriptions with a free trial.' },
+      { title: 'Multi-tenant', text: 'One backend, many clinics, with a console for the super admin.' },
+    ],
+    tags: ['Django 5', 'DRF', 'PostgreSQL', 'Stripe', 'React'],
+    demo: 'https://krypsos-auro.onrender.com/',
+    screenshot: '/img/aura.jpg',
+    diagram: 'aura',
+  },
+  {
+    kind: 'AI marketing agent',
     org: 'Krypsos',
     title: 'Digital Marketing Agent',
-    desc: 'An AI agent that runs the company\'s social media. It plans the week, creates posts and explainer videos, and publishes them on schedule, with a person approving everything before it goes out.',
-    highlights: [
-      { icon: 'user', title: 'My role', text: 'Built it end to end: the content engine, the React + TypeScript dashboard, scheduling, approvals and publishing.' },
-      { icon: 'spark', title: 'Content from anything', text: 'Creates posts from any website link, events, festivals and market trends in the company\'s own style without repeating designs, plus explainer videos with AI voice-over rendered on a separate video PC.' },
-      { icon: 'calendar', title: 'Weekly plan & schedule', text: 'A weekly calendar of post and video days. One automatic post a day at a set time, extra posts with Generate now, and a pause switch for holidays and busy weeks.' },
-      { icon: 'lock', title: 'Review before publishing', text: 'A content queue with statuses from Needs review to Published, a quality score on every item, and nothing goes live until it is approved.' },
+    summary: 'Runs the company\'s social media. It plans the week, creates posts and explainer videos, and publishes on schedule after a person approves them.',
+    points: [
+      { title: 'Content from anything', text: 'Posts from a website link, events, festivals or trends.' },
+      { title: 'AI videos', text: 'Explainer videos with AI voice-over.' },
+      { title: 'Review queue', text: 'Quality scores, and nothing goes live without approval.' },
     ],
-    tags: ['React', 'TypeScript', 'Tailwind', 'Supabase', 'Claude Haiku', 'Render'],
+    tags: ['React', 'TypeScript', 'Supabase', 'Claude Haiku'],
     demo: 'https://krypsos-agent-app.onrender.com/',
     screenshot: '/img/marketing-agent.jpg',
     diagram: 'marketing',
-    diagramLabel: 'architecture · marketing-agent',
   },
 ]
 
@@ -170,9 +179,9 @@ export const aiPrinciples = [
 ]
 
 export const skills = [
-  { group: 'Backend', items: ['Python', 'Django · DRF', 'FastAPI', 'Node.js', 'REST APIs · JWT', 'Webhooks · background jobs'] },
+  { group: 'Backend', items: ['Python', 'Django · DRF', 'FastAPI', 'SQLAlchemy · Alembic', 'Node.js', 'REST APIs · JWT', 'Webhooks · background jobs'] },
   { group: 'Frontend & Mobile', items: ['React.js · React Router', 'Vite', 'Flutter', 'Android (voice assistant)', 'JavaScript · TypeScript', 'HTML5 · CSS3 · Tailwind'] },
-  { group: 'AI & LLMs', items: ['Multi-agent systems', 'Tool / function calling', 'Anthropic Claude · Groq', 'Tavily web search', 'Voice in / voice out', 'Prompt design & guardrails'] },
+  { group: 'AI & LLMs', items: ['Multi-agent systems', 'Tool / function calling', 'Anthropic Claude · Groq', 'Vision (photo analysis)', 'Tavily web search', 'Voice in / voice out', 'Prompt design & guardrails'] },
   { group: 'Integrations & Deploy', items: ['PostgreSQL · MySQL · Supabase', 'Stripe · OAuth 2.0', 'Gmail · Google Drive APIs', 'Telegram · WhatsApp · Slack', 'Netlify · Render', 'Git · GitHub Actions'] },
 ]
 
