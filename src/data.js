@@ -136,7 +136,7 @@ export const caseStudies = [
     ],
     tags: ['FastAPI', 'PostgreSQL', 'React', 'Claude Vision', 'WhatsApp', 'PWA'],
     demo: 'https://property-readiness-web.onrender.com/',
-    screenshot: null,
+    screenshot: '/img/property-agent.jpg',
     diagram: 'property',
   },
   {
